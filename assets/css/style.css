@@ -1,0 +1,28 @@
+:root{--bg:#f5f6fa;--card:#fff;--line:#dfe3ec;--text:#151822;--muted:#5d6577;--accent:#2f6fe0;--accent-text:#fff;--ok:#1f9d5b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#1a1d26;--line:#2d313f;--text:#eef1f7;--muted:#8c94a5;--accent:#5ca0ff;--accent-text:#0b1220;--ok:#46d682}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.hero{padding:72px 0 40px;text-align:center}
+.hero img{width:84px;height:84px;border-radius:18px}
+h1{font-size:2.4rem;margin:16px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:1.1rem;max-width:620px;margin:0 auto 28px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);font-weight:600;text-decoration:none;padding:14px 30px;border-radius:12px;font-size:1.05rem}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.meta{color:var(--muted);font-size:.9rem;margin-top:14px}
+section{margin:0 0 36px}
+h2{font-size:1.35rem;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.grid .card h3{margin:0 0 6px;font-size:1.02rem}
+.grid .card p{margin:0;color:var(--muted);font-size:.95rem}
+ol{padding-left:22px;margin:0}
+ol li{margin-bottom:8px}
+.hash{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;word-break:break-all}
+button.copy{font:inherit;font-size:.85rem;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.note{border-left:4px solid var(--accent);padding-left:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
+@media (max-width:520px){h1{font-size:1.9rem}header.hero{padding-top:48px}}

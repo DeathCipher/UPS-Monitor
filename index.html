@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UPS Monitor – a modern replacement for WinPower Manager</title>
+<meta name="description" content="UPS Monitor is a free, plug-and-play Windows app for BlueWalker / PowerWalker USB UPS units. Download the installer.">
+<link rel="icon" href="assets/images/icon.ico">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img src="assets/images/icon.png" alt="UPS Monitor icon" width="84" height="84">
+    <h1>UPS Monitor</h1>
+    <p class="lead">A clean, modern replacement for WinPower Manager. Plug in your UPS over USB and see its status live – no Java, no Python, no setup.</p>
+    <a class="btn" href="assets/downloads/ups-monitor-1.0.0-x64.zip" download>Download for Windows</a>
+    <p class="meta">Version 1.0.0 · Windows 10/11 (64-bit) · 32 MB .zip containing an .msi installer</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="features">
+    <h2 id="features">What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Live status</h3><p>Load, battery and voltage readings with live graphs and a power-flow view.</p></div>
+      <div class="card"><h3>Alerts</h3><p>Notifications and sounds for outages, low battery, high load and out-of-range voltage.</p></div>
+      <div class="card"><h3>Auto shutdown</h3><p>Optionally shut Windows down after the UPS has been on battery for a set time.</p></div>
+      <div class="card"><h3>Energy &amp; history</h3><p>Track energy use and cost per kWh, recent outages, and an optional CSV log.</p></div>
+      <div class="card"><h3>Tray icon</h3><p>Runs quietly in the system tray, with an option to start with Windows.</p></div>
+      <div class="card"><h3>Battery test</h3><p>Start a 10-second battery test straight from the app.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="install">
+    <h2 id="install">Install</h2>
+    <div class="card">
+      <ol>
+        <li>Download and unzip the file above.</li>
+        <li>Double-click <strong>UPS-Monitor-1.0.0-x64.msi</strong> and follow Windows’ prompts (administrator rights are required).</li>
+        <li>Connect the UPS with its USB cable and close WinPower Manager if it is running.</li>
+        <li>Start <strong>UPS Monitor</strong> from the Start menu or the desktop shortcut.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">Good to know</h2>
+    <div class="card note">
+      <p><strong>Windows SmartScreen.</strong> The installer isn’t code-signed, so Windows may show “Unknown publisher”. Choose <em>More info → Run anyway</em>. You can compare the checksum below to confirm your download is intact.</p>
+      <p><strong>Compatibility.</strong> Built and used with the BlueWalker PW UPS VI 1200 SHL (USB). Other UPS units that talk the same USB protocol may work, but aren’t guaranteed.</p>
+      <p><strong>Your settings</strong> are stored in <code>%APPDATA%\UPSMonitor</code> and are kept when you uninstall.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="verify">
+    <h2 id="verify">Verify your download</h2>
+    <div class="card">
+      <p style="margin-top:0">SHA-256 of <strong>ups-monitor-1.0.0-x64.zip</strong>:</p>
+      <div class="hash"><code id="sha">37f8262845ca58c40a35fdd34a220dd52d19558122014845a5b001ae17c9e4b5</code><button class="copy" id="copy-hash" type="button">Copy</button></div>
+      <p class="meta">In PowerShell: <code>Get-FileHash .\ups-monitor-1.0.0-x64.zip</code></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">UPS Monitor 1.0.0 · Not affiliated with PowerWalker or BlueWalker.</div></footer>
+<script src="assets/javascript/main.js"></script>
+</body>
+</html>
