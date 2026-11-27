@@ -1,28 +1,38 @@
-:root{--bg:#f5f6fa;--card:#fff;--line:#dfe3ec;--text:#151822;--muted:#5d6577;--accent:#2f6fe0;--accent-text:#fff;--ok:#1f9d5b}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#1a1d26;--line:#2d313f;--text:#eef1f7;--muted:#8c94a5;--accent:#5ca0ff;--accent-text:#0b1220;--ok:#46d682}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.hero{padding:72px 0 40px;text-align:center}
-.hero img{width:84px;height:84px;border-radius:18px}
-h1{font-size:2.4rem;margin:16px 0 8px;letter-spacing:-.02em}
-.lead{color:var(--muted);font-size:1.1rem;max-width:620px;margin:0 auto 28px}
-.btn{display:inline-block;background:var(--accent);color:var(--accent-text);font-weight:600;text-decoration:none;padding:14px 30px;border-radius:12px;font-size:1.05rem}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.meta{color:var(--muted);font-size:.9rem;margin-top:14px}
-section{margin:0 0 36px}
-h2{font-size:1.35rem;margin:0 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.grid .card h3{margin:0 0 6px;font-size:1.02rem}
-.grid .card p{margin:0;color:var(--muted);font-size:.95rem}
-ol{padding-left:22px;margin:0}
-ol li{margin-bottom:8px}
-.hash{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-code{font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px;word-break:break-all}
-button.copy{font:inherit;font-size:.85rem;background:transparent;color:var(--accent);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
-.note{border-left:4px solid var(--accent);padding-left:14px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:.9rem;text-align:center}
-@media (max-width:520px){h1{font-size:1.9rem}header.hero{padding-top:48px}}
+/* UPS Monitor: tokens, base and layout. Font registration lives in norrvik.css. */
+:root{
+  color-scheme:light;
+  --bg:#eef1f3; --surface:#fff; --line:#cfd6dc; --text:#111a1f; --muted:#4a5862;
+  --accent:#0b5f8a; --on-accent:#fff; --warm:#a85a00; --focus:#0b5f8a;
+  --font:"Norrvik",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2.5rem;--s7:4rem;
+  --r:6px; --w:62rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg:#0d1417;--surface:#152026;--line:#2b3a42;--text:#e8eef1;--muted:#9fb0ba;
+  --accent:#6cc4ee;--on-accent:#06202e;--warm:#f0a24a;--focus:#6cc4ee}}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#0d1417;--surface:#152026;--line:#2b3a42;--text:#e8eef1;--muted:#9fb0ba;
+  --accent:#6cc4ee;--on-accent:#06202e;--warm:#f0a24a;--focus:#6cc4ee}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--font);min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+img,svg{max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,7vw,4rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.5rem,3.5vw,2rem)}
+h3{font-size:1.1rem}
+p{margin:0 0 var(--s4);max-width:62ch}
+code{font:.875rem/1.4 var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.1em .4em;overflow-wrap:anywhere}
+.wrap{width:100%;max-width:var(--w);margin-inline:auto;padding-inline:var(--s4)}
+.section{padding-block:var(--s6)}
+.section+.section{border-top:1px solid var(--line)}
+.skip{position:absolute;left:var(--s4);top:-4rem;background:var(--accent);color:var(--on-accent);padding:var(--s2) var(--s4);border-radius:var(--r);z-index:10}
+.skip:focus{top:var(--s2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:48rem){.wrap{padding-inline:var(--s5)}.section{padding-block:var(--s7)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

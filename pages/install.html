@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install UPS Monitor and verify the download</title>
+<meta name="description" content="Step-by-step install for UPS Monitor on Windows, what to expect from SmartScreen, and the SHA-256 checksum to verify your download.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Install UPS Monitor and verify the download">
+<meta property="og:description" content="Step-by-step install for UPS Monitor on Windows, what to expect from SmartScreen, and the SHA-256 checksum to verify your download.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/images/icon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/images/icon.png">
+<link rel="preconnect" href="https://deathcipher.github.io" crossorigin>
+<link rel="preload" href="https://deathcipher.github.io/Website-Fonts/Norrvik-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://deathcipher.github.io/Website-Fonts/Norrvik-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/norrvik.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/javascript/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/images/icon.png" alt="" width="36" height="36">UPS Monitor</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../pages/install.html" aria-current="page">Install</a></li>
+      </ul>
+    </nav>
+    <div class="theme">
+      <label class="sr-only" for="theme-select">Theme</label>
+      <select id="theme-select">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap section prose">
+    <h1>Install UPS Monitor</h1>
+    <p class="lead" style="color:var(--muted)">The download is a single .msi file. You do not need to unzip anything.</p>
+    <a class="btn" href="../assets/downloads/upsmon.msi" download="UPS-Monitor.msi">Download for Windows</a>
+    <p class="meta">Version 1.0.0, Windows 10 and 11 (64-bit), 32 MB</p>
+    <p class="notice" id="platform-note" hidden>This installer only runs on Windows.</p>
+
+    <h2>Steps</h2>
+    <ol class="steps">
+      <li>Double-click <strong>UPS-Monitor.msi</strong> and follow the prompts. Windows asks for administrator permission.</li>
+      <li>Connect the UPS with its USB cable and close WinPower Manager if it is running.</li>
+      <li>Start <strong>UPS Monitor</strong> from the Start menu, or from the desktop shortcut if you kept that option ticked.</li>
+    </ol>
+
+    <h2>Good to know</h2>
+    <p><strong>Windows SmartScreen.</strong> The installer is not code-signed, so Windows may show “Unknown publisher”. Choose <em>More info</em>, then <em>Run anyway</em>. Compare the checksum below to confirm your download is intact.</p>
+    <p><strong>Your settings</strong> are stored in <code>%APPDATA%\UPSMonitor</code> and are kept when you uninstall.</p>
+
+    <h2 id="verify">Verify your download</h2>
+    <p>SHA-256 of <strong>upsmon.msi</strong>:</p>
+    <div class="hash"><code id="sha">d4efa301cea61b1ec79f30dbaf3817aabb321e2f63ac1b2b1ceca3acf01cefef</code><button class="btn secondary" id="copy-hash" type="button">Copy</button></div>
+    <p class="copy-status" id="copy-status" role="status"></p>
+    <p class="meta">In PowerShell: <code>Get-FileHash .\UPS-Monitor.msi</code></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>UPS Monitor 1.0.0 by Death Cipher. Not affiliated with PowerWalker or BlueWalker.</p>
+    <p><a href="../pages/install.html#verify">Verify your download</a></p>
+  </div>
+</footer>
+<script src="../assets/javascript/main.js" defer></script>
+</body>
+</html>

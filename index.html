@@ -3,67 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UPS Monitor – a modern replacement for WinPower Manager</title>
-<meta name="description" content="UPS Monitor is a free, plug-and-play Windows app for BlueWalker / PowerWalker USB UPS units. Download the installer.">
-<link rel="icon" href="assets/images/icon.ico">
+<title>UPS Monitor: a modern replacement for WinPower Manager</title>
+<meta name="description" content="UPS Monitor is a free, plug-and-play Windows app for BlueWalker and PowerWalker USB UPS units. Live status, alerts and automatic shutdown.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UPS Monitor: a modern replacement for WinPower Manager">
+<meta property="og:description" content="UPS Monitor is a free, plug-and-play Windows app for BlueWalker and PowerWalker USB UPS units. Live status, alerts and automatic shutdown.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/images/icon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/images/icon.png">
+<link rel="preconnect" href="https://deathcipher.github.io" crossorigin>
+<link rel="preload" href="https://deathcipher.github.io/Website-Fonts/Norrvik-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://deathcipher.github.io/Website-Fonts/Norrvik-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/norrvik.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<script src="assets/javascript/theme.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"UPS Monitor","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.0.0","description":"Plug-and-play Windows app for monitoring BlueWalker and PowerWalker USB UPS units.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Death Cipher"}}
+</script>
 </head>
 <body>
-<header class="hero">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
   <div class="wrap">
-    <img src="assets/images/icon.png" alt="UPS Monitor icon" width="84" height="84">
-    <h1>UPS Monitor</h1>
-    <p class="lead">A clean, modern replacement for WinPower Manager. Plug in your UPS over USB and see its status live – no Java, no Python, no setup.</p>
-    <a class="btn" href="assets/downloads/UPS Monitor.msi" download>Download for Windows</a>
-    <p class="meta">Version 1.0.0 · Windows 10/11 (64-bit) · 32 MB .zip containing an .msi installer</p>
+    <a class="brand" href="index.html"><img src="assets/images/icon.png" alt="" width="36" height="36">UPS Monitor</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html" aria-current="page">Overview</a></li>
+        <li><a href="pages/install.html">Install</a></li>
+      </ul>
+    </nav>
+    <div class="theme">
+      <label class="sr-only" for="theme-select">Theme</label>
+      <select id="theme-select">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
   </div>
 </header>
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <h1>See what your UPS is doing</h1>
+      <p class="lead">UPS Monitor is a clean replacement for WinPower Manager. Connect your UPS over USB and watch its status live. No Java, no Python, no setup.</p>
+      <a class="btn" href="assets/downloads/upsmon.msi" download="UPS-Monitor.msi">Download for Windows</a>
+      <p class="meta">Version 1.0.0, Windows 10 and 11 (64-bit), 32 MB .msi installer. <a href="pages/install.html">Install steps</a></p>
+      <p class="notice" id="platform-note" hidden>This installer only runs on Windows. Open this page on a Windows PC to install.</p>
+    </div>
+    <figure class="hero-art">
+      <svg viewBox="0 0 480 200" role="img" aria-labelledby="art-t" width="480" height="200">
+  <title id="art-t">Illustration: mains power flows through the UPS to your computer, with the battery as backup.</title>
+  <rect class="art-box" x="8" y="60" width="100" height="70" rx="6"/>
+  <text class="art-text" x="58" y="100" text-anchor="middle">Mains</text>
+  <rect class="art-box" x="190" y="40" width="100" height="110" rx="6"/>
+  <text class="art-text" x="240" y="72" text-anchor="middle">UPS</text>
+  <rect class="art-cell" x="206" y="92" width="14" height="36"/><rect class="art-cell" x="226" y="92" width="14" height="36"/><rect class="art-cell" x="246" y="92" width="14" height="36"/><rect class="art-cell" x="266" y="92" width="10" height="36" opacity=".35"/>
+  <rect class="art-box" x="372" y="60" width="100" height="70" rx="6"/>
+  <text class="art-text" x="422" y="100" text-anchor="middle">Computer</text>
+  <line class="flow-line" x1="112" y1="95" x2="186" y2="95"/>
+  <line class="flow-line" x1="294" y1="95" x2="368" y2="95"/>
+  <text class="art-text" x="240" y="180" text-anchor="middle">Battery takes over when mains fails</text>
+</svg>
+      <figcaption>Power flow, as shown in the app.</figcaption>
+    </figure>
+  </div>
 
-<main class="wrap">
-  <section aria-labelledby="features">
-    <h2 id="features">What it does</h2>
-    <div class="grid">
-      <div class="card"><h3>Live status</h3><p>Load, battery and voltage readings with live graphs and a power-flow view.</p></div>
-      <div class="card"><h3>Alerts</h3><p>Notifications and sounds for outages, low battery, high load and out-of-range voltage.</p></div>
-      <div class="card"><h3>Auto shutdown</h3><p>Optionally shut Windows down after the UPS has been on battery for a set time.</p></div>
-      <div class="card"><h3>Energy &amp; history</h3><p>Track energy use and cost per kWh, recent outages, and an optional CSV log.</p></div>
-      <div class="card"><h3>Tray icon</h3><p>Runs quietly in the system tray, with an option to start with Windows.</p></div>
-      <div class="card"><h3>Battery test</h3><p>Start a 10-second battery test straight from the app.</p></div>
+  <section class="section" aria-labelledby="features">
+    <div class="wrap">
+      <h2 id="features">What it does</h2>
+      <dl class="features">
+        <div><dt>Live status</dt><dd>Load, battery and voltage readings with live graphs and a power-flow view.</dd></div>
+        <div><dt>Alerts</dt><dd>Notifications and sounds for outages, low battery, high load and out-of-range voltage.</dd></div>
+        <div><dt>Auto shutdown</dt><dd>Optionally shut Windows down after the UPS has been on battery for a set time.</dd></div>
+        <div><dt>Energy and history</dt><dd>Track energy use and cost per kWh, recent outages, and an optional CSV log.</dd></div>
+        <div><dt>Tray icon</dt><dd>Runs quietly in the system tray, with an option to start with Windows.</dd></div>
+        <div><dt>Battery test</dt><dd>Start a 10-second battery test straight from the app.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section aria-labelledby="install">
-    <h2 id="install">Install</h2>
-    <div class="card">
-      <ol>
-        <li>Download and unzip the file above.</li>
-        <li>Double-click <strong>UPS-Monitor.msi</strong> and follow Windows’ prompts (administrator rights are required).</li>
-        <li>Connect the UPS with its USB cable and close WinPower Manager if it is running.</li>
-        <li>Start <strong>UPS Monitor</strong> from the Start menu or the desktop shortcut.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section aria-labelledby="notes">
-    <h2 id="notes">Good to know</h2>
-    <div class="card note">
-      <p><strong>Windows SmartScreen.</strong> The installer isn’t code-signed, so Windows may show “Unknown publisher”. Choose <em>More info → Run anyway</em>. You can compare the checksum below to confirm your download is intact.</p>
-      <p><strong>Compatibility.</strong> Built and used with the BlueWalker PW UPS VI 1200 SHL (USB). Other UPS units that talk the same USB protocol may work, but aren’t guaranteed.</p>
-      <p><strong>Your settings</strong> are stored in <code>%APPDATA%\UPSMonitor</code> and are kept when you uninstall.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="verify">
-    <h2 id="verify">Verify your download</h2>
-    <div class="card">
-      <p style="margin-top:0">SHA-256 of <strong>ups-monitor-1.0.0-x64.zip</strong>:</p>
-      <div class="hash"><code id="sha">37f8262845ca58c40a35fdd34a220dd52d19558122014845a5b001ae17c9e4b5</code><button class="copy" id="copy-hash" type="button">Copy</button></div>
-      <p class="meta">In PowerShell: <code>Get-FileHash .\ups-monitor-1.0.0-x64.zip</code></p>
+  <section class="section" aria-labelledby="compat">
+    <div class="wrap">
+      <h2 id="compat">Which UPS works</h2>
+      <p>Built and used with the BlueWalker PW UPS VI 1200 SHL over USB. Other units that use the same USB protocol may work, but this is not guaranteed.</p>
+      <a class="btn secondary" href="pages/install.html">How to install</a>
     </div>
   </section>
 </main>
-
-<footer><div class="wrap">UPS Monitor 1.0.0 · Not affiliated with PowerWalker or BlueWalker.</div></footer>
-<script src="assets/javascript/main.js"></script>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>UPS Monitor 1.0.0 by Death Cipher. Not affiliated with PowerWalker or BlueWalker.</p>
+    <p><a href="pages/install.html#verify">Verify your download</a></p>
+  </div>
+</footer>
+<script src="assets/javascript/main.js" defer></script>
 </body>
 </html>
